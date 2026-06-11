@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tic Tac Toe</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #FFF8F0;
+        }
+        .main{
+            background-color: ;
+        }
+        .heading{
+            color: #0e3663;
+            font: 300px;
+        }
+        .current-player{
+            color: #3f262a;
+            font: bold;
+        }
+        .reset{
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 15px;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+            background-color: #A8D8FF;
+            color: rgb(0, 0, 0);
+        }
+        .game{
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            gap: 10px;
+            justify-content: center;
+            margin: 2px;
+        }
+        .cell{
+            height: 100px;
+            width: 100px;
+            border: 2px solid black;
+            font-size: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background-color: #e1dbdb;
+            color: black;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="main">
+        <h1 class="heading">Tic Tac Toe</h1>
+        <p id="current-player" class="current-player">Current Player: Player 1</p>
+        <div class="game"> 
+        <div class="cell" onclick="makeMove(0)"> </div>
+        <div class="cell" onclick="makeMove(1)"> </div>
+        <div class="cell" onclick="makeMove(2)"> </div>
+        <div class="cell" onclick="makeMove(3)"> </div>
+        <div class="cell" onclick="makeMove(4)"> </div>
+        <div class="cell" onclick="makeMove(5)"> </div>
+        <div class="cell" onclick="makeMove(6)"> </div>
+        <div class="cell" onclick="makeMove(7)"> </div>
+        <div class="cell" onclick="makeMove(8)"> </div>
+
+        </div>
+        <button type="button" class="reset" id="reset">Reset</button>
+    </div>
+    <script>
+        const board = [-1, -1, -1, -1, -1, -1, -1, -1, -1];
+        let currentPlayer = 'Player1';
+        let gameOver = false;
+
+        const renderBoard = () => {
+            const allBoxes = document.querySelectorAll('.cell');
+
+            allBoxes.forEach((box, index) => {
+                if(board[index] === "Player1"){
+                    box.innerText = 'O';
+                } 
+                else if(board[index] === "Player2"){
+                    box.innerText = 'X';
+                } 
+                else {
+                    box.innerText = '';
+                }
+            });
+        }
+
+        const makeMove = (index) => {
+            if(gameOver){
+                alert("Game is over. Please reset to play again.");
+                return;
+            }
+            if(board[index] !== -1){
+                alert("Invalide Move.");
+                return;
+            }
+            board[index] = currentPlayer;
+            renderBoard();
+
+            if(currentPlayer === 'Player1'){
+                currentPlayer = 'Player2';
+            } else {
+                currentPlayer = 'Player1';
+            }
+        }
+    </script>
+    
+</body>
+</html>
